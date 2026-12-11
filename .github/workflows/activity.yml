@@ -1,0 +1,36 @@
+name: 微博活动任务
+
+on:
+  schedule:
+    # UTC 时间；北京时间 = UTC+8。示例：每天 09:30(北京) = 01:30 UTC
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 安装依赖并下载浏览器
+        run: |
+          npm install
+          npx playwright install chromium
+          npx playwright install-deps chromium
+
+      - name: 写配置
+        run: printf '%s' "$ACTIVITY_CONFIG" > config.json
+        env:
+          ACTIVITY_CONFIG: ${{ secrets.ACTIVITY_CONFIG }}
+
+      - name: 执行活动任务
+        run: node index.js
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
