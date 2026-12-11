@@ -1,0 +1,75 @@
+{
+  "_说明": "复制本文件为 config.json 后修改；本地直接读取 config.json，云端用同名环境变量(见 README)。",
+
+  "accounts": [
+    { "name": "20", "cookie": "在这里粘贴20账号的完整Cookie" }
+  ],
+
+  "dryRun": false,
+
+  "tasks": {
+    "browseHotSearch": true,
+    "post": true,
+    "checkin": true,
+    "repost": true,
+    "browseSuperPosts": true,
+    "comment": false
+  },
+
+  "browseHotSearch": {
+    "count": 3,
+    "stayMs": 12000,
+    "_stayMs说明": "活动要求每条热搜词浏览满10s才计数，这里留12s余量，脚本按实际时间兜底；3条=3次",
+    "hotPageUrl": "https://weibo.com/p/106003type=25&t=3&disable_hot=1&filter_type=realtimehot",
+    "hotWords": []
+  },
+
+  "post": {
+    "_说明": "superTopic=要归入的超话名(自动搜cid+加超话标)；也可填 superCid=完整100808...cid 跳过搜索。留空则不归入超话。",
+    "superTopic": "微博年度推荐",
+    "superCid": "",
+    "topicTags": ["#微博年度星光人物#", "#微博网友年度喜爱剧集#", "#我担全肯定#"],
+    "texts": ["为爱发电，一路同行", "星光不问赶路人", "热爱可抵岁月漫长"],
+    "fixed": "",
+    "count": 1,
+    "gapMinMs": 3000,
+    "gapMaxMs": 8000
+  },
+
+  "checkin": {
+    "topics": ["梓渝", "现在就出发", "奔跑吧", "喜人奇妙夜", "密室大逃脱", "你好星期六"],
+    "gapMinMs": 1000,
+    "gapMaxMs": 2500
+  },
+
+  "repost": {
+    "_说明": "两种方式二选一：①配 mids 直接放单条微博链接(推荐,以后只更新这里)；②配 sourceUrl 自动解析源微博里的帖子。mids 优先级更高。",
+    "mids": [],
+    "sourceUrl": "",
+    "max": 4,
+    "text": "支持自家帖子，助力超话热度",
+    "gapMinMs": 3000,
+    "gapMaxMs": 8000
+  },
+
+  "comment": {
+    "_说明": "同 repost：mids 直接放单条链接(推荐)；或 sourceUrl 自动解析。",
+    "mids": [],
+    "sourceUrl": "",
+    "max": 4,
+    "text": "支持自家帖子，助力超话热度",
+    "gapMinMs": 3000,
+    "gapMaxMs": 8000
+  },
+
+  "browseSuperPosts": {
+    "_说明": "活动要求：在超话社区页浏览超话帖满10条算1次，需3次。脚本打开社区页滚动覆盖帖子。",
+    "communityUrl": "https://m.weibo.cn/p/tabbar?containerid=100803_-_superstargroup&page_type=tabbar",
+    "rounds": 3,
+    "posts": 15,
+    "stayMsPerPost": 700
+  },
+
+  "accountGapMinMs": 15000,
+  "accountGapMaxMs": 30000
+}

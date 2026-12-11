@@ -1,0 +1,14 @@
+{
+  "name": "weibo-activity-bot",
+  "version": "1.0.0",
+  "description": "微博活动任务：浏览热搜、发帖、签到、转发、评论、浏览超话帖",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dry": "node index.js --dry-run"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  },
+  "license": "MIT"
+}
