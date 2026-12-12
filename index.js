@@ -62,6 +62,7 @@ function mapOpts(taskName, c) {
     case 'post':
       return {
         postTopicTags: c.topicTags, postTexts: c.texts, postFixed: c.fixed,
+        postVariants: c.variants,
         postSuperTopic: c.superTopic, postSuperCid: c.superCid,
         postN: c.count, gapMinMs: c.gapMinMs, gapMaxMs: c.gapMaxMs,
       };
@@ -72,13 +73,13 @@ function mapOpts(taskName, c) {
     case 'repost':
       return {
         repostSourceUrl: c.sourceUrl, repostMids: c.mids, repostMax: c.max,
-        repostText: c.text, repostTexts: c.texts,
+        repostText: c.text, repostTexts: c.texts, randomSuffix: c.randomSuffix,
         gapMinMs: c.gapMinMs, gapMaxMs: c.gapMaxMs,
       };
     case 'comment':
       return {
         commentSourceUrl: c.sourceUrl, commentMids: c.mids, commentMax: c.max,
-        commentText: c.text, commentTexts: c.texts,
+        commentText: c.text, commentTexts: c.texts, randomSuffix: c.randomSuffix,
         gapMinMs: c.gapMinMs, gapMaxMs: c.gapMaxMs,
       };
     case 'browseSuperPosts':
@@ -94,6 +95,18 @@ function mapOpts(taskName, c) {
 
 // ---------- 单账号执行全部任务 ----------
 async function runAccount(account, cfg, dryRun, log) {
+  // 账号级覆盖：account.override 里的字段覆盖全局配置（用于 A/B 分组跑不同任务）
+  if (account && account.override) {
+    cfg = Object.assign({}, cfg);
+    for (const k of Object.keys(account.override)) {
+      const v = account.override[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        cfg[k] = Object.assign({}, cfg[k] || {}, v);   // 对象字段浅合并，如 tasks/post
+      } else {
+        cfg[k] = v;
+      }
+    }
+  }
   const t = cfg.tasks || {};
   const summary = [];
   log(`\n========== 账号「${account.name}」开始 ==========`);
