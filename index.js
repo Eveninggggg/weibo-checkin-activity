@@ -62,7 +62,7 @@ function mapOpts(taskName, c) {
     case 'post':
       return {
         postTopicTags: c.topicTags, postTexts: c.texts, postFixed: c.fixed,
-        postVariants: c.variants,
+        postVariants: c.variants, postSuperTagFirst: c.superTagFirst,
         postSuperTopic: c.superTopic, postSuperCid: c.superCid,
         postN: c.count, gapMinMs: c.gapMinMs, gapMaxMs: c.gapMaxMs,
       };
